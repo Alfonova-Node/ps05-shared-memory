@@ -1,0 +1,19 @@
+Coding agents forget.
+
+When a session ends, the next agent starts blank. It repeats the same failed fix, burns tokens, and sometimes makes the diff worse. Passing the whole chat transcript around is expensive, and it does not scale.
+
+This is PS-05: shared memory for coding agents. Two agents, one Geniffy space. Geniffy is the memory layer, and in this demo it is the only channel between them.
+
+Agent A gets the task: fix safe_div, so seven divided by two returns three point five. It tries truncating with int of a over b. The test fails. Then it saves one durable fact: what it tried, that it failed, and why.
+
+Agent B starts in a brand new process. No chat history. No shared variables. Before acting, it asks Geniffy for a briefing. Geniffy recalls Agent A's failure, so Agent B skips the dead end. You can see the decision in the log: Geniffy recalls that truncate with int of a over b already failed, skipping it.
+
+Agent B tries true division: a over b. The test passes. It saves the handoff. If you delete the Geniffy calls, Agent B repeats Agent A's exact failed fix. That is the point of the demo. That is the difference between a chat log and a memory protocol: the next agent gets a short, relevant briefing, not the whole transcript.
+
+In the code, geniffy_memory dot py is the only place that talks to Geniffy. It saves with POST v1 memories, retrieves with POST v1 briefing and POST v1 context, and isolates each project with the X-Geniffy-Space header. Geniffy returns each fact with its source and date, so the agent can trust what it reads.
+
+The space is the unit of isolation. One project, one space. A fresh space per demo run avoids stale memories. To forget a run, you drop the space. To keep a project, you reuse it. The API key stays on the server, in a six hundred env file, never in the repository.
+
+While building, the coding agent was also connected to Geniffy's MCP server at api.geniffy.com slash mcp. Mcporter lists thirteen tools, including search, remember, correct, and forget. That is the built-with-Geniffy side of the rule.
+
+The repository is public: github dot com slash Alfonova-Node slash ps05-shared-memory. The demo script, the captured output, and the video generator are all there. This is a small demo, but the protocol is general. Any coding agent can write one fact after each attempt, and read a briefing before the next one. Shared memory turns isolated sessions into one continuous project. Thanks for watching.

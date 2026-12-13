@@ -1,0 +1,44 @@
+$ mcporter list geniffy --schema
+13 tools · HTTP https://api.geniffy.com/mcp
+
+$ mcporter call geniffy.search query="safe_div" space=team_zqx --output json
+        "title": "PS-05 demo: agent A tried fixing calc.py by changing operator precedence, but…",
+        "url": null
+      }
+    },
+    {
+      "id": "memory:10366",
+      "title": "Agent A tried fixing calc.py by changing operator precedence in the PS-05 demo.",
+      "url": "https://geniffy.com/app/memories?focus=10366",
+      "text": "Agent A tried fixing calc.py by changing operator precedence in the PS-05 demo.",
+      "about": "agent A",
+      "kind": "plan",
+      "said_at": "2026-12-13T16:50:14.393177+00:00",
+      "learned_at": "2026-12-13T16:50:20.074985+00:00",
+      "status": "current",
+      "source": {
+        "id": "source:983bfe61cdb24579b1d04b470ceda3ad",
+        "kind": "note",
+        "title": "PS-05 demo: agent A tried fixing calc.py by changing operator precedence, but…",
+        "url": null
+      }
+    },
+    {
+      "id": "memory:10363",
+      "title": "Agent A tried fixing calc.py by changing operator precedence during the PS-05 demo.",
+      "url": "https://geniffy.com/app/memories?focus=10363",
+      "text": "Agent A tried fixing calc.py by changing operator precedence during the PS-05 demo.",
+      "about": "PS-05 demo",
+      "kind": "plan",
+      "said_at": "2026-12-13T16:50:03.213966+00:00",
+      "learned_at": "2026-12-13T16:50:08.799344+00:00",
+      "status": "current",
+      "source": {
+        "id": "source:b817c332c7c24cb7a8430b7cde6bd29e",
+        "kind": "note",
+        "title": "PS-05 demo: agent A tried fixing calc.py by changing operator precedence, but…",
+        "url": null
+      }
+    }
+  ]
+}
