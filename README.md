@@ -1,5 +1,7 @@
 # PS-05: Shared Memory for Coding Agents
 
+Repo: <https://github.com/Alfonova-Node/ps05-shared-memory>
+
 Two coding agents hand off a debugging task through **Geniffy** as their shared
 memory layer. Agent A tries a fix, fails, and writes the failure to Geniffy.
 Agent B starts in a **brand-new process with no chat history**, recalls the
